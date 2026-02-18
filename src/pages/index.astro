@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/layout/Navbar.svelte';
+import Footer from '../components/layout/Footer.astro';
+import Hero from '../components/sections/Hero.svelte';
+import Skills from '../components/sections/Skills.svelte';
+import Badges from '../components/sections/Badges.svelte';
+import Projects from '../components/sections/Projects.svelte';
+import About from '../components/sections/About.svelte';
+import Contact from '../components/sections/Contact.svelte';
+---
+
+<Layout>
+  <!-- Navbar: must load immediately for theme + lang -->
+  <Navbar client:load />
+
+  <main>
+    <Hero client:load />
+    <Skills client:visible />
+    <Badges client:visible />
+    <Projects client:visible />
+    <About client:visible />
+    <Contact client:visible />
+  </main>
+
+  <Footer />
+</Layout>
